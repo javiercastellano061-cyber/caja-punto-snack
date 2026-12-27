@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E6B49">
+<title>Caja Punto Snack</title>
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Pantalla de carga -->
+<div class="boot" id="boot">
+  <div class="bbox">
+    <img class="logo" src="logo.jpg" alt="Punto Snack" width="72" height="72">
+    <p id="bootMsg">Cargando…</p>
+    <div class="row">
+      <button class="btn primary" id="bootRetry" type="button" hidden>Reintentar</button>
+      <button class="btn" id="bootOut" type="button" hidden>Salir</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pantalla de inicio de sesión -->
+<div class="login" id="loginView" hidden>
+  <form class="lbox" id="loginForm" novalidate>
+    <img class="logo" src="logo.jpg" alt="Punto Snack" width="84" height="84">
+    <h1>Caja Punto Snack</h1>
+    <p class="sub">Iniciá sesión para entrar</p>
+    <div class="field">
+      <label for="lEmail">Email</label>
+      <div class="inp"><input id="lEmail" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></div>
+    </div>
+    <div class="field">
+      <label for="lPass">Contraseña</label>
+      <div class="inp">
+        <input id="lPass" type="password" autocomplete="current-password" required>
+        <button class="toggle" id="lShow" type="button" aria-pressed="false">Mostrar</button>
+      </div>
+    </div>
+    <div class="err" id="lErr" role="alert"></div>
+    <button class="cta" id="lGo" type="submit">Entrar</button>
+  </form>
+</div>
+
+<!-- La app -->
+<div class="app" id="app" data-screen="productos" hidden>
+  <header class="appbar">
+    <div class="wrap">
+      <div class="brand">
+        <img class="logo" id="logo" src="logo.jpg" alt="Punto Snack" width="46" height="46">
+        <div><b>Punto Snack</b><small>Caja de pedidos</small></div>
+      </div>
+      <nav class="tabs" aria-label="Secciones">
+        <button type="button" data-go="productos">Caja</button>
+        <button type="button" data-go="hoy">Pedidos de hoy</button>
+      </nav>
+      <div class="hdr-right">
+        <div class="clock" id="clock"></div>
+        <div class="pill"><span>Ventas de hoy</span><b id="topTotal">$ 0</b></div>
+        <button class="btn sm ghost" id="logout" type="button">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="workspace">
+      <section class="catalogPane" aria-label="Productos">
+        <div class="toolbar">
+          <label class="search">
+            <span class="vh">Buscar producto</span>
+            <i data-ic="search"></i>
+            <input id="q" type="search" placeholder="Buscar producto" autocomplete="off">
+          </label>
+          <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+        </div>
+        <div class="products" id="grid"></div>
+        <p class="noRes" id="noRes" hidden>No hay productos que coincidan con la búsqueda.</p>
+      </section>
+
+      <aside class="cartPane" aria-label="Pedido actual">
+        <div class="cart">
+          <div class="cart-head">
+            <div><span class="eyebrow">Pedido actual</span><h2 id="orderNum">#1</h2></div>
+            <button class="btn sm ghost" id="clear" type="button"><i data-ic="trash"></i><span id="clearTxt">Vaciar</span></button>
+          </div>
+          <div class="field">
+            <label for="orderName">Nombre del pedido</label>
+            <div class="inp"><i data-ic="user"></i><input id="orderName" type="text" placeholder="Ej: Martina, mesa 4" maxlength="40" autocomplete="off"></div>
+          </div>
+          <ul class="lines" id="lines"></ul>
+          <div>
+            <span class="eyebrow" id="payLbl">Forma de pago</span>
+            <div class="seg" role="radiogroup" aria-labelledby="payLbl">
+              <label><input type="radio" name="pay" value="efectivo"><span><i data-ic="cash"></i>Efectivo</span></label>
+              <label><input type="radio" name="pay" value="transferencia"><span><i data-ic="bank"></i>Transferencia</span></label>
+            </div>
+            <div class="cashBox" id="cashBox">
+              <label for="paidWith">Paga con</label>
+              <div class="inp"><span class="cur">$</span><input id="paidWith" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+              <div class="quick" id="quick"></div>
+              <div class="change" id="change" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="totalRow">
+            <div><span class="eyebrow">Total</span><span class="items" id="itemsCount">0 ítems</span></div>
+            <strong id="tTotal">$ 0</strong>
+          </div>
+          <button class="cta" id="charge" type="button">Cobrar</button>
+        </div>
+      </aside>
+    </div>
+
+    <section class="hoyPane" aria-label="Pedidos de hoy">
+      <div class="kpis" id="kpis"></div>
+      <div class="cols">
+        <section class="panel"><h3>Formas de pago</h3><div id="paySplit"></div></section>
+        <section class="panel"><h3>Más vendidos</h3><div id="top"></div></section>
+        <section class="panel wide"><h3>Ventas por hora</h3><div id="hourly"></div></section>
+      </div>
+      <h2 class="sectionTitle">Pedidos <span id="ordCount"></span></h2>
+      <ul class="orders" id="orders"></ul>
+    </section>
+  </main>
+
+  <button class="mini" id="mini" type="button" data-go="pedido" hidden>
+    <span class="m1"><b id="miniTitle">Pedido #1</b><span id="miniName">Sin nombre · tocá para nombrarlo</span></span>
+    <span class="m2" id="miniTotal">$ 0</span>
+  </button>
+  <nav class="bnav" aria-label="Secciones">
+    <button type="button" data-go="productos"><i data-ic="grid"></i>Productos</button>
+    <button type="button" data-go="pedido"><i data-ic="cart"></i>Pedido<span class="badgeN" id="navBadge" hidden>0</span></button>
+    <button type="button" data-go="hoy"><i data-ic="chart"></i>Hoy</button>
+  </nav>
+</div>
+
+<!-- Ticket -->
+<div class="modal" id="modal" hidden>
+  <div class="mwrap" role="dialog" aria-modal="true" aria-label="Ticket del pedido">
+    <div id="mHead"></div>
+    <div class="receiptWrap"><div class="receipt" id="receipt"></div></div>
+    <div class="mactions">
+      <button class="btn" id="mCopy" type="button"><i data-ic="copy"></i>Copiar ticket</button>
+      <button class="btn primary" id="mClose" type="button">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="fileIn" accept="image/*" hidden>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script src="art.js"></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
