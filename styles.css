@@ -322,3 +322,71 @@ body:not(.inapp)::before { display: none; }
   .pill span { white-space: nowrap; font-size: 10px; }
   .appbar .wrap { gap: 10px; }
 }
+
+/* ---------- Administrar productos y stock ---------- */
+.bnav { grid-template-columns: repeat(4, 1fr); }
+.adminPane { display: none; padding-top: 16px; }
+.app[data-screen="admin"] .adminPane { display: block; }
+.app[data-screen="hoy"] .workspace, .app[data-screen="admin"] .workspace { display: none; }
+@media (min-width: 1000px) {
+  .app:not([data-screen="hoy"]):not([data-screen="admin"]) .workspace { display: grid; }
+  .app[data-screen="admin"] .catalogPane, .app[data-screen="admin"] .cartPane { display: none; }
+}
+.admHead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.admHead h2 { font-size: 26px; }
+.toolbar.adm { position: static; }
+.alist { list-style: none; margin: 0; padding: 0 0 8px; display: flex; flex-direction: column; gap: 10px; }
+.arow { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px; box-shadow: var(--shadow-sm); }
+.arow.off { opacity: 0.6; }
+.athumb { width: 64px; height: 48px; border-radius: 10px; overflow: hidden; background: var(--soft); }
+.athumb svg, .athumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ainfo { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.ainfo b { font-family: var(--font-display); font-size: 16px; overflow-wrap: anywhere; }
+.aprice { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--price); font-variant-numeric: tabular-nums; text-align: right; }
+.astock { grid-column: 2 / -1; font-size: 13px; color: var(--muted); }
+.aacts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.aacts button { min-height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: transparent; font-size: 13px; font-weight: 600; }
+.aacts button[data-astock] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+@media (min-width: 760px) {
+  .arow { grid-template-columns: 72px minmax(0, 1fr) 110px 130px auto; }
+  .astock { grid-column: auto; }
+  .aacts { grid-column: auto; justify-content: flex-end; }
+  .athumb { width: 72px; height: 54px; }
+}
+.stk { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stk.low { color: var(--price); }
+.stk.out { color: var(--bad); }
+.p.out .ph { opacity: 0.5; }
+.p .stk { margin-top: 2px; }
+.dbox { background: var(--surface); border-radius: 20px; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow-md); }
+#dlgBody { display: flex; flex-direction: column; gap: 14px; }
+#dlgBody h2 { font-size: 22px; }
+#dlgBody .hint { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.dbox .sel { margin-top: 0; height: 46px; background: var(--bg); }
+
+/* ---------- Cierre de caja ---------- */
+.closeBar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+.closeBar > div { min-width: 0; }
+.closeBar h2 { font-size: 20px; }
+.closeBar .btn { flex: 0 0 auto; }
+.closeBar .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.cierres { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.cierres .none { grid-column: 1 / -1; }
+.cier { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; cursor: pointer; font: inherit; color: inherit; box-shadow: var(--shadow-sm); }
+.cier .c1 { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cier .c1 em { font-style: normal; color: var(--muted); font-size: 13px; }
+.cier .c2 { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+.cier .c3 { grid-row: 1; grid-column: 2; font-weight: 800; font-size: 18px; color: var(--price); font-variant-numeric: tabular-nums; align-self: center; }
+.sumList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.sumList li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.sumList li:first-child { border-top: 0; }
+.sumList li.grand { background: var(--bg); font-size: 18px; font-weight: 800; }
+.sumList li.okd b { color: var(--accent); }
+.sumList li.difd b { color: var(--bad); }
+.subT { font-size: 16px; margin: 4px 0 0; }
+.miniOrd { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; max-height: 260px; overflow-y: auto; border: 1px solid var(--line); border-radius: 14px; }
+.miniOrd li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-top: 1px solid var(--line); }
+.miniOrd li:first-child { border-top: 0; }
+.miniOrd .nm { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.miniOrd .nm em { display: block; font-style: normal; color: var(--muted); font-size: 12px; }
+.miniOrd b { font-variant-numeric: tabular-nums; }

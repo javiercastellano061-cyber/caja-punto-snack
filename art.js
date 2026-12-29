@@ -80,9 +80,22 @@
   };
 
   var norm = function (s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+  /* Dibujos genéricos para productos nuevos de las categorías Comida y Otros */
+  ART.comida = svg('Comida', shadow +
+    '<path d="M48 70 Q48 30 100 30 Q152 30 152 70 Z" fill="#D9963B"/>' +
+    '<ellipse cx="80" cy="46" rx="4" ry="2.2" fill="#F3D9A4"/><ellipse cx="102" cy="40" rx="4" ry="2.2" fill="#F3D9A4"/><ellipse cx="124" cy="48" rx="4" ry="2.2" fill="#F3D9A4"/>' +
+    '<path d="M44 74 Q56 66 68 74 T92 74 T116 74 T140 74 T156 74 L156 82 L44 82 Z" fill="#6DAE3F"/>' +
+    '<rect x="46" y="80" width="108" height="16" rx="8" fill="#6B3E26"/>' +
+    '<path d="M50 96 L150 96 L140 106 L120 98 L100 108 L80 98 L60 106 Z" fill="#F2B632"/>' +
+    '<path d="M48 106 H152 Q152 126 132 126 H68 Q48 126 48 106 Z" fill="#D9963B"/>');
+  ART.otros = svg('Producto', shadow +
+    '<path d="M60 52 H140 L148 126 H52 Z" fill="#3B82A0"/>' +
+    '<path d="M80 54 V44 Q80 28 100 28 Q120 28 120 44 V54" fill="none" stroke="#2B607A" stroke-width="6" stroke-linecap="round"/>' +
+    '<rect x="82" y="82" width="36" height="24" rx="4" fill="#F4F1E8"/>');
   /* Elige el dibujo según la categoría y el nombre del producto, así funciona aunque cambies nombres o agregues productos nuevos. */
   window.artFor = function (category, name) {
     var n = norm(name), k;
+    if (category === 'comida' || category === 'otros') return ART[category];
     if (category === 'pizza') {
       k = /especial/.test(n) ? 'especial' : /argentina/.test(n) ? 'argentina' : /napolit/.test(n) ? 'napolitana' : /choclo/.test(n) ? 'choclo' : /fugaz/.test(n) ? 'fugazza' : 'comun';
     } else if (category === 'papas') {
